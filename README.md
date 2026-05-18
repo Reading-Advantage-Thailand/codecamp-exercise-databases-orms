@@ -14,9 +14,9 @@
 ### Setup
 
 1. **Fork** this repository and **clone** your fork
-2. Run `npm install` to install dependencies
-3. Run `npm run db:push` to create the database tables
-4. Run `npm run db:seed` to populate sample data
+2. Run `pnpm install` to install dependencies
+3. Run `pnpm db:push` to create the database tables
+4. Run `pnpm db:seed` to populate sample data
 
 ### Step 1: Implement SELECT Queries (`src/queries/select.ts`)
 
@@ -43,7 +43,7 @@
 
 ### Step 5: Run Tests
 
-- Run `npm test` to verify your implementations
+- Run `pnpm test` to verify your implementations
 - All tests should pass when your queries are correct
 
 ## Acceptance Criteria
@@ -54,7 +54,7 @@
 - [ ] INSERT queries return the created row using `.returning()`
 - [ ] UPDATE queries scope by ID and return the updated row
 - [ ] DELETE queries return a boolean success indicator
-- [ ] `npm test` passes with all tests green
+- [ ] `pnpm test` passes with all tests green
 
 ## File Structure
 
@@ -83,9 +83,9 @@ codecamp-exercise-databases-orms/
 ## Commands
 
 ```bash
-npm install          # Install dependencies
-npm run db:push      # Create database tables
-npm run db:seed      # Populate sample data
+pnpm install          # Install dependencies
+pnpm db:push      # Create database tables
+pnpm db:seed      # Populate sample data
 npm test             # Run all tests
 ```
 
