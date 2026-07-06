@@ -2,9 +2,15 @@ import { db } from "../db.js";
 import { students, classes, enrollments } from "../schema/index.js";
 
 export async function createStudent(data: { name: string; email: string }) {
-  // TODO: Insert a new student and return the created row
-  // Hint: use .returning() to get the inserted row back
-  throw new Error("Not implemented");
+  const [newStudent] = await db
+    .insert(students)
+    .values({
+      name: data.name,
+      email: data.email,
+    })
+    .returning();
+
+  return newStudent;
 }
 
 export async function createClass(data: {
@@ -12,14 +18,29 @@ export async function createClass(data: {
   subject: string;
   teacherName: string;
 }) {
-  // TODO: Insert a new class and return the created row
-  throw new Error("Not implemented");
+  const [newClass] = await db
+    .insert(classes)
+    .values({
+      name: data.name,
+      subject: data.subject,
+      teacherName: data.teacherName,
+    })
+    .returning();
+
+  return newClass;
 }
 
 export async function enrollStudent(data: {
   studentId: number;
   classId: number;
 }) {
-  // TODO: Insert an enrollment row and return the created row
-  throw new Error("Not implemented");
+  const [newEnrollment] = await db
+    .insert(enrollments)
+    .values({
+      studentId: data.studentId,
+      classId: data.classId,
+    })
+    .returning();
+
+  return newEnrollment;
 }
