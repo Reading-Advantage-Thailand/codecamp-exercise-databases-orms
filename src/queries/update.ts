@@ -1,13 +1,25 @@
+import { eq } from "drizzle-orm";
 import { db } from "../db.js";
 import { students, classes } from "../schema/index.js";
 
 export async function updateStudentEmail(id: number, newEmail: string) {
-  // TODO: Update a student's email by ID and return the updated row
-  // Hint: use .set({...}).where(eq(students.id, id)).returning()
-  throw new Error("Not implemented");
+  // Update a student's email by ID and return the updated row using .returning()
+  const [updatedStudent] = await db
+    .update(students)
+    .set({ email: newEmail })
+    .where(eq(students.id, id))
+    .returning();
+  
+  return updatedStudent || null;
 }
 
 export async function updateClassName(id: number, newName: string) {
-  // TODO: Update a class name by ID and return the updated row
-  throw new Error("Not implemented");
+  // Update a class name by ID and return the updated row using .returning()
+  const [updatedClass] = await db
+    .update(classes)
+    .set({ name: newName })
+    .where(eq(classes.id, id))
+    .returning();
+  
+  return updatedClass || null;
 }
